@@ -1,53 +1,78 @@
-# Web 2 Midterm Project - Role-Based Content Management System
+# Inventory Management System
 
-A full-stack RBAC (Role-Based Access Control) content management system built with Angular and Node.js, featuring article management with granular permissions.
+A full-stack inventory management application with role-based access control built with Angular, Node.js, Express, and MongoDB. Features comprehensive product and supplier management with real-time dashboard analytics.
 
-## 🌟 Live Demo
+## 🌟 Project Overview
 
-- **Frontend**: https://web-2-midterm.vercel.app/
-- **Backend**: https://web-2-midterm.onrender.com
+This inventory management system enables businesses to efficiently track products, manage suppliers, and monitor stock levels. It features a modern Angular frontend with a RESTful Node.js/Express backend and MongoDB database.
 
-> **⚠️ Important Note on Render Free Tier**: The backend is deployed on Render's free tier, which automatically shuts down after periods of inactivity. The first request after idle time may take 30-60 seconds to wake up the server. Subsequent requests will be fast.
+### Key Capabilities
+
+- 📦 **Product Management** - Full CRUD operations with stock tracking
+- 🏢 **Supplier Management** - Maintain supplier database with contact information
+- 📊 **Real-time Dashboard** - Live statistics and analytics
+- 🔐 **Secure Authentication** - JWT-based auth with role-based access control
+- 👤 **User Profile Management** - Update credentials including username, email, and password
+- 📱 **Responsive Design** - Works seamlessly on desktop, tablet, and mobile devices
 
 ## 📋 Table of Contents
 
 - [Features](#features)
 - [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Environment Variables](#environment-variables)
 - [Running the Application](#running-the-application)
-- [Project Structure](#project-structure)
 - [User Roles & Permissions](#user-roles--permissions)
 - [API Endpoints](#api-endpoints)
+- [Database Schema](#database-schema)
+- [Screenshots](#screenshots)
 - [Deployment](#deployment)
-- [Known Issues & Solutions](#known-issues--solutions)
-- [Contributing](#contributing)
 
 ## ✨ Features
 
 ### Authentication & Authorization
 
-- 🔐 JWT-based authentication with access and refresh tokens
-- 👥 Role-Based Access Control (RBAC) with four predefined roles
-- 🛡️ Protected routes with permission guards
-- 🔄 Automatic role assignment if user's role is deleted (defaults to Viewer)
+- 🔐 JWT-based authentication with secure token management
+- 👥 Role-Based Access Control (Admin & User roles)
+- 🛡️ Protected routes with Angular guards
+- 🔄 Password hashing with bcrypt
+- 👤 User profile updates with password change functionality
 
-### Article Management
+### Product Management
 
-- 📝 Create, Read, Update, Delete (CRUD) operations
-- 📊 Draft and publish functionality
-- 🖼️ Optional image support for articles
-- 📱 Responsive article list with filtering
+- 📦 Complete CRUD operations for products
+- 🔍 Search and pagination functionality
+- 📊 Stock level tracking and alerts
+- 💰 Price management
+- 🏢 Supplier assignment and relationship tracking
+- ✅ SKU (Stock Keeping Unit) validation
 
-### Role & Permission Management
+### Supplier Management
 
-- ⚙️ SuperAdmin-only role creation and management
-- 🔒 Granular permission system (create, edit, delete, publish, view)
-- 📊 Access matrix visualization
-- 🎯 Permission-based UI rendering
+- 🏢 Full supplier database with contact information
+- 📝 Create, read, update, and delete suppliers
+- 📧 Email and phone validation
+- 🔗 Product-supplier relationship management
+
+### Dashboard Analytics
+
+- 📊 Real-time statistics display
+- 📈 Total products count
+- 🏢 Total suppliers count
+- 💵 Total inventory value calculation
+- ⚠️ Low stock alerts (products below 20 units)
+- 🎯 Quick action buttons for common tasks
 
 ### User Experience
+
+- 🎨 Modern UI with Tailwind CSS
+- ⚡ Loading states with animated spinners
+- 🔔 Success/error notifications
+- 📱 Fully responsive design (mobile, tablet, desktop)
+- 🎯 Empty state handling
+- 🔄 Real-time data updates
 
 - 🎨 Modern UI with Tailwind CSS
 - ⚡ Real-time loading states with spinners
@@ -60,36 +85,41 @@ A full-stack RBAC (Role-Based Access Control) content management system built wi
 
 ### Frontend
 
-- **Framework**: Angular 21.0.0
-- **Language**: TypeScript 5.9.2
-- **Styling**: Tailwind CSS v3
-- **Build Tool**: Vite
-- **HTTP Client**: Angular HttpClient
+- **Framework**: Angular 20.3.0 (Standalone Components)
+- **Language**: TypeScript 5.7.3
+- **Styling**: Tailwind CSS v3.4.17
+- **HTTP Client**: Angular HttpClient with interceptors
 - **State Management**: RxJS with BehaviorSubject
-- **Routing**: Angular Router with lazy loading
+- **Routing**: Angular Router with guards
+- **Forms**: Reactive Forms with validation
 
 ### Backend
 
-- **Runtime**: Node.js v24.8.0
-- **Framework**: Express.js 5.2.1
-- **Database**: MongoDB with Mongoose 9.1.1
-- **Authentication**: JWT (jsonwebtoken 9.0.3)
-- **Password Hashing**: bcrypt 6.0.0
+- **Runtime**: Node.js
+- **Framework**: Express.js 4.21.2
+- **Database**: MongoDB with Mongoose 8.9.4
+- **Authentication**: JWT (jsonwebtoken 9.0.2)
+- **Password Hashing**: bcryptjs 2.4.3
 - **CORS**: cors 2.8.5
-- **Logging**: morgan 1.10.0
-- **Environment**: dotenv 17.2.3
+- **Environment**: dotenv 16.4.7
 
-### Deployment
+### Development Tools
 
-- **Frontend**: Vercel
-- **Backend**: Render
+- **Version Control**: Git & GitHub
+- **API Testing**: Thunder Client / Postman
+- **Database GUI**: MongoDB Compass
+
+### Deployment (Ready)
+
+- **Frontend**: Vercel / Netlify
+- **Backend**: Render / Railway
 - **Database**: MongoDB Atlas
 
 ## 📦 Prerequisites
 
 - Node.js (v18 or higher)
 - npm or yarn
-- MongoDB account (for MongoDB Atlas)
+- MongoDB Atlas account (free tier available)
 - Git
 
 ## 🚀 Installation
@@ -97,8 +127,8 @@ A full-stack RBAC (Role-Based Access Control) content management system built wi
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd web-2-midterm-project
+git clone https://github.com/stepskeita/web-2-finals-project.git
+cd inventory-app
 ```
 
 ### 2. Backend Setup
@@ -112,15 +142,10 @@ Create a `.env` file in the backend directory:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<database>?retryWrites=true&w=majority
-JWT_ACCESS_SECRET=your_access_secret_key_change_in_production
-JWT_REFRESH_SECRET=your_refresh_secret_key_change_in_production
-```
-
-Seed the database with initial roles and permissions:
-
-```bash
-npm run seed
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/inventory-app?retryWrites=true&w=majority
+JWT_SECRET=your_jwt_secret_key_change_in_production
+JWT_EXPIRE=30d
+NODE_ENV=development
 ```
 
 ### 3. Frontend Setup
@@ -130,12 +155,12 @@ cd ../frontend
 npm install
 ```
 
-Update the API URL in `src/environments/environment.ts`:
+The API URL is already configured in `src/environments/environment.ts`:
 
 ```typescript
 export const environment = {
   production: false,
-  apiUrl: "http://localhost:5000/api", // For local development
+  apiUrl: "http://localhost:5000/api",
 };
 ```
 
@@ -143,12 +168,13 @@ export const environment = {
 
 ### Backend (.env)
 
-| Variable           | Description                 | Required |
-| ------------------ | --------------------------- | -------- |
-| PORT               | Server port (default: 5000) | Yes      |
-| MONGO_URI          | MongoDB connection string   | Yes      |
-| JWT_ACCESS_SECRET  | Secret for access tokens    | Yes      |
-| JWT_REFRESH_SECRET | Secret for refresh tokens   | Yes      |
+| Variable   | Description                          | Required | Default |
+| ---------- | ------------------------------------ | -------- | ------- |
+| PORT       | Server port                          | Yes      | 5000    |
+| MONGO_URI  | MongoDB connection string            | Yes      | -       |
+| JWT_SECRET | Secret key for JWT token generation  | Yes      | -       |
+| JWT_EXPIRE | JWT token expiration time            | No       | 30d     |
+| NODE_ENV   | Environment (development/production) | No       | dev     |
 
 ### Frontend (environment.ts / environment.prod.ts)
 
@@ -195,37 +221,67 @@ The build artifacts will be stored in `dist/frontend/browser/`
 ## 📁 Project Structure
 
 ```
-web-2-midterm-project/
+inventory-app/
 ├── backend/
-│   ├── config/
-│   │   └── db.js                 # MongoDB connection
-│   ├── controllers/
-│   │   ├── articleController.js  # Article CRUD operations
-│   │   ├── authController.js     # Authentication & registration
-│   │   ├── permissionController.js
-│   │   ├── roleController.js
-│   │   └── userController.js
-│   ├── middleware/
-│   │   └── auth.js               # JWT authentication middleware
-│   ├── models/
-│   │   ├── Article.js
-│   │   ├── Permission.js
-│   │   ├── Role.js
-│   │   └── User.js
-│   ├── routes/
-│   │   ├── articles.js
-│   │   ├── auth.js
-│   │   ├── permissions.js
-│   │   ├── roles.js
-│   │   └── users.js
-│   ├── utils/
-│   │   └── jwt.js                # JWT token generation
-│   ├── .env
-│   ├── app.js                    # Express app configuration
-│   ├── seed.js                   # Database seeding script
-│   ├── server.js                 # Server entry point
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js                    # MongoDB connection
+│   │   ├── controllers/
+│   │   │   ├── authController.js        # Authentication & profile
+│   │   │   ├── productController.js     # Product CRUD operations
+│   │   │   └── supplierController.js    # Supplier CRUD operations
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js        # JWT & role authorization
+│   │   ├── models/
+│   │   │   ├── User.js                  # User schema with roles
+│   │   │   ├── Product.js               # Product schema
+│   │   │   └── Supplier.js              # Supplier schema
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js            # Auth & profile routes
+│   │   │   ├── productRoutes.js         # Product API routes
+│   │   │   └── supplierRoutes.js        # Supplier API routes
+│   │   └── services/
+│   │       ├── authService.js           # Auth business logic
+│   │       ├── productService.js        # Product business logic
+│   │       └── supplierService.js       # Supplier business logic
+│   ├── .env                             # Environment variables
+│   ├── server.js                        # Express server entry point
 │   └── package.json
 │
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── components/
+│   │   │   │   ├── dashboard/           # Dashboard with statistics
+│   │   │   │   ├── login/               # Login form
+│   │   │   │   ├── register/            # Registration with role
+│   │   │   │   ├── profile/             # User profile management
+│   │   │   │   ├── layout/              # App layout with sidebar
+│   │   │   │   ├── product-list/        # Product listing & search
+│   │   │   │   ├── product-form/        # Create/Edit product
+│   │   │   │   ├── supplier-list/       # Supplier listing
+│   │   │   │   └── supplier-form/       # Create/Edit supplier
+│   │   │   ├── guards/
+│   │   │   │   ├── auth.guard.ts        # Authentication guard
+│   │   │   │   └── admin.guard.ts       # Admin role guard
+│   │   │   ├── interceptors/
+│   │   │   │   └── token.interceptor.ts # JWT token injection
+│   │   │   ├── services/
+│   │   │   │   ├── auth.service.ts      # Auth API calls
+│   │   │   │   ├── product.service.ts   # Product API calls
+│   │   │   │   └── supplier.service.ts  # Supplier API calls
+│   │   │   ├── app.component.ts         # Root component
+│   │   │   ├── app.config.ts            # App configuration
+│   │   │   └── app.routes.ts            # Route definitions
+│   │   ├── environments/
+│   │   │   ├── environment.ts           # Development config
+│   │   │   └── environment.prod.ts      # Production config
+│   │   └── index.html
+│   ├── tailwind.config.js               # Tailwind CSS config
+│   ├── angular.json                     # Angular CLI config
+│   └── package.json
+│
+└── README.md
 └── frontend/
     ├── src/
     │   ├── app/
@@ -276,201 +332,252 @@ web-2-midterm-project/
 
 ### Role Hierarchy
 
-| Role            | Permissions                         | Description                                  |
-| --------------- | ----------------------------------- | -------------------------------------------- |
-| **SuperAdmin**  | create, edit, delete, publish, view | Full system access including role management |
-| **Manager**     | create, edit, publish, view         | Can manage content and publish articles      |
-| **Contributor** | create, edit, view                  | Can create and edit own content              |
-| **Viewer**      | view                                | Read-only access to published articles       |
+| Role      | Permissions                               | Description                           |
+| --------- | ----------------------------------------- | ------------------------------------- |
+| **Admin** | Full CRUD on products, suppliers, users   | Complete system access and management |
+| **User**  | View products, view suppliers (read-only) | Limited access for viewing inventory  |
 
 ### Permission Breakdown
 
-- **create**: Create new articles
-- **edit**: Edit existing articles
-- **delete**: Delete articles
-- **publish**: Publish/unpublish articles
-- **view**: View articles
+**Admin Capabilities:**
 
-### Default Test Users (after seeding)
+- ✅ Create, edit, and delete products
+- ✅ Create, edit, and delete suppliers
+- ✅ View dashboard with full analytics
+- ✅ Manage inventory levels
+- ✅ Update own profile
 
-| Email                | Password    | Role        |
-| -------------------- | ----------- | ----------- |
-| superadmin@test.com  | password123 | SuperAdmin  |
-| manager@test.com     | password123 | Manager     |
-| contributor@test.com | password123 | Contributor |
-| viewer@test.com      | password123 | Viewer      |
+**User Capabilities:**
+
+- ✅ View products list with search and pagination
+- ✅ View suppliers list
+- ✅ View dashboard statistics (read-only)
+- ✅ Update own profile
+- ❌ Cannot create, edit, or delete products/suppliers
+
+### Test Users
+
+You can register new users and assign them roles (Admin or User) during registration.
 
 ## 🔌 API Endpoints
 
 ### Authentication
 
 ```
-POST   /api/auth/register        # Register new user
-POST   /api/auth/login           # Login user
-POST   /api/auth/refresh-token   # Refresh access token
+POST   /api/auth/register        # Register new user with role selection
+POST   /api/auth/login           # Login user and receive JWT token
+PUT    /api/auth/profile         # Update user profile (Protected)
 ```
 
-### Articles
+### Products
 
 ```
-GET    /api/articles             # Get all articles (filtered by permissions)
-GET    /api/articles/:id         # Get single article
-POST   /api/articles             # Create article (requires 'create' permission)
-PUT    /api/articles/:id         # Update article (requires 'edit' permission)
-DELETE /api/articles/:id         # Delete article (requires 'delete' permission)
-PUT    /api/articles/:id/publish # Publish/unpublish (requires 'publish' permission)
+GET    /api/products             # Get all products with pagination & search
+GET    /api/products/:id         # Get single product by ID
+POST   /api/products             # Create new product (Admin only)
+PUT    /api/products/:id         # Update product (Admin only)
+DELETE /api/products/:id         # Delete product (Admin only)
 ```
 
-### Roles
+**Query Parameters for GET /api/products:**
+
+- `search` - Search by name, SKU, or category
+- `page` - Page number (default: 1)
+- `limit` - Items per page (default: 10)
+
+### Suppliers
 
 ```
-GET    /api/roles                # Get all roles (public for registration)
-GET    /api/roles/access-matrix  # Get roles with permissions
-POST   /api/roles                # Create role (SuperAdmin only)
-PUT    /api/roles/:id            # Update role (SuperAdmin only)
-DELETE /api/roles/:id            # Delete role (SuperAdmin only)
+GET    /api/suppliers            # Get all suppliers
+GET    /api/suppliers/:id        # Get single supplier by ID
+POST   /api/suppliers            # Create new supplier (Admin only)
+PUT    /api/suppliers/:id        # Update supplier (Admin only)
+DELETE /api/suppliers/:id        # Delete supplier (Admin only)
 ```
 
-### Permissions
+### Middleware & Protection
 
-```
-GET    /api/permissions          # Get all permissions
+- **protect**: Verifies JWT token and authenticates user
+- **authorize(role)**: Checks if user has required role (e.g., Admin)
+
+## 🗄️ Database Schema
+
+### User Model
+
+```javascript
+{
+  username: String (required, trim)
+  email: String (required, unique, lowercase)
+  password: String (required, minlength: 6, hashed)
+  role: String (enum: ['Admin', 'User'], default: 'User')
+  createdAt: Date
+  updatedAt: Date
+}
 ```
 
-### Users
+### Product Model
 
+```javascript
+{
+  name: String (required, trim)
+  sku: String (required, unique, uppercase)
+  description: String
+  price: Number (required, min: 0)
+  stock: Number (required, min: 0, default: 0)
+  category: String (required)
+  supplier: ObjectId (ref: 'Supplier')
+  createdAt: Date
+  updatedAt: Date
+}
 ```
-GET    /api/users                # Get all users (authenticated)
-GET    /api/users/:id            # Get user by ID (authenticated)
-PUT    /api/users/:id            # Update user (authenticated)
-DELETE /api/users/:id            # Delete user (SuperAdmin only)
+
+### Supplier Model
+
+```javascript
+{
+  name: String (required, unique, trim)
+  email: String (required, match: email regex)
+  contact: String (required)
+  address: String
+  createdAt: Date
+  updatedAt: Date
+}
 ```
+
+## 📸 Screenshots
+
+### Dashboard
+
+````
 
 ## 🚀 Deployment
 
 ### Backend Deployment (Render)
 
 1. Create a new Web Service on Render
-2. Connect your GitHub repository
+Real-time statistics, low stock alerts, quick action buttons
+
+### Product Management
+Product listing with search, pagination, create/edit forms
+
+### Supplier Management
+Supplier listing and management forms
+
+### User Profile
+Update username, email, and password
+
+## 🚀 Deployment
+
+### Prerequisites
+- MongoDB Atlas account (database)
+- Vercel or Netlify account (frontend)
+- Render or Railway account (backend)
+
+### Backend Deployment (Render)
+
+1. Create a new Web Service on Render
+2. Connect your GitHub repository (backend folder)
 3. Configure:
    - **Build Command**: `npm install`
    - **Start Command**: `node server.js`
-   - **Environment Variables**: Add all variables from `.env`
+   - **Environment Variables**:
+     ```
+     MONGO_URI=mongodb+srv://...
+     JWT_SECRET=your_secret_key
+     JWT_EXPIRE=30d
+     NODE_ENV=production
+     ```
 4. Deploy
 
-**Important**: On Render's free tier, the server spins down after 15 minutes of inactivity. The first request may take 30-60 seconds to wake it up.
+**Note**: Free tier spins down after 15 minutes of inactivity. First request may take 30-60 seconds.
 
 ### Frontend Deployment (Vercel)
 
-1. Install Vercel CLI: `npm i -g vercel`
-2. Navigate to frontend directory: `cd frontend`
-3. Update `src/environments/environment.prod.ts` with production API URL
-4. Run: `vercel`
-5. Follow the prompts
+1. Navigate to frontend directory
+2. Update `src/environments/environment.prod.ts`:
+   ```typescript
+   export const environment = {
+     production: true,
+     apiUrl: 'https://web-2-finals-project.onrender.com/api'
+   };
+````
 
-**vercel.json Configuration:**
+3. Deploy:
+   ```bash
+   npm install -g vercel
+   vercel
+   ```
+4. Follow the prompts
 
-```json
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist/frontend/browser",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-```
+### MongoDB Atlas Setup
 
-## 🐛 Known Issues & Solutions
-
-### Issue: Spinner Keeps Spinning After API Response
-
-**Solution**: Implemented `ChangeDetectorRef` in all components with loading states to manually trigger Angular change detection after async operations complete.
-
-### Issue: User's Role Deleted - Cannot Login
-
-**Solution**: Backend automatically assigns the "Viewer" role (most basic permissions) if a user's role is deleted.
-
-### Issue: 404 Errors on Vercel Deployment
-
-**Solution**: Updated `vercel.json` with correct `outputDirectory` pointing to `dist/frontend/browser` for Angular 17+.
-
-### Issue: CORS Errors
-
-**Solution**: Backend has CORS enabled. Ensure the frontend URL is allowed in production.
-
-### Issue: Render Server Cold Start
-
-**Solution**: This is expected behavior on the free tier. The first request after idle time will be slow (~30-60s). Consider:
-
-- Implementing a loading message explaining the cold start
-- Using a paid plan for production
-- Pinging the server periodically to keep it warm
+1. Create free cluster at [mongodb.com/cloud/atlas](https://mongodb.com/cloud/atlas)
+2. Create database user
+3. Whitelist IP addresses (0.0.0.0/0 for all IPs or specific IPs)
+4. Get connection string and update `MONGO_URI` in backend `.env`
 
 ## 🔧 Development Tips
 
-### Running with Morgan Logging
+### Testing Authentication
 
-The backend uses Morgan for HTTP request logging in development:
+1. Register a new user with Admin role
+2. Login with credentials
+3. Access dashboard to see statistics
+4. Admin users can create/edit/delete products and suppliers
+5. Regular users have read-only access
 
-```
-GET /api/articles 200 12.456 ms - 428
-POST /api/auth/login 200 145.234 ms - 512
-```
+### Adding Sample Data
 
-### Database Seeding
+Manually add products and suppliers through the UI after logging in as Admin.
 
-To reset and reseed the database:
+### Debugging
 
-```bash
-cd backend
-node seed.js
-```
+- Backend errors are logged to console with full stack traces
+- Frontend errors appear in browser console
+- Check MongoDB Compass to verify database changes
+- Use browser DevTools Network tab to inspect API calls
 
-This creates:
+### Common Issues
 
-- 5 permissions: create, edit, delete, publish, view
-- 4 roles: SuperAdmin, Manager, Contributor, Viewer
-- 4 test users (one for each role)
-
-### Clearing Angular Cache
-
-If you encounter build issues:
+**Port Already in Use**:
 
 ```bash
-cd frontend
-rm -rf .angular/cache
-npm start
+# Kill process on port 5000
+lsof -ti:5000 | xargs kill -9
+
+# Kill process on port 4200
+lsof -ti:4200 | xargs kill -9
 ```
 
-## 🤝 Contributing
+**CORS Errors**:
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/new-feature`
-3. Commit changes: `git commit -m 'Add new feature'`
-4. Push to branch: `git push origin feature/new-feature`
-5. Open a Pull Request
+- Ensure backend CORS is configured for your frontend URL
+- Check `environment.ts` has correct API URL
+
+**JWT Token Issues**:
+
+- Token expires after 30 days by default
+- Logout and login again to get fresh token
+- Check localStorage in browser DevTools
 
 ## 📝 License
 
-This project is created for educational purposes as part of a Web Development course midterm project.
+This project is created for educational purposes as part of Web Development coursework.
 
 ## 👨‍💻 Author
 
-Created for Web 2 Midterm Project - 2026
+**Steps Keita**
 
----
+- GitHub: [@stepskeita](https://github.com/stepskeita)
+- Repository: [web-2-finals-project](https://github.com/stepskeita/web-2-finals-project)
 
 ## 🙏 Acknowledgments
 
-- Angular team for the amazing framework
-- Express.js community
-- MongoDB for the database solution
+- Angular Team for the amazing framework
+- MongoDB for the database platform
 - Tailwind CSS for the utility-first CSS framework
-- Render and Vercel for hosting services
+- Express.js community for backend tools
 
 ---
 
-**Note**: This is a student project. For production use, ensure proper security measures, environment configuration, and error handling are in place.
+**Note**: This project is developed for educational purposes as part of Web Development coursework (Final Project - 2026). For production deployment, ensure proper security measures, environment configuration, and error handling are in place.

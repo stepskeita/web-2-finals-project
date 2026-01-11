@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://your-production-url.com/api',
+  apiUrl: 'https://web-2-finals-project.onrender.com/api',
 };
