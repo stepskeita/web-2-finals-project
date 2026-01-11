@@ -1,0 +1,113 @@
+<div class="container mx-auto">
+  <!-- Page Header -->
+  <div class="mb-8">
+    <h2 class="text-3xl font-bold text-gray-900">Dashboard</h2>
+    <p class="text-gray-600 mt-2">Overview of your inventory system</p>
+  </div>
+
+  <!-- Loading State -->
+  @if (isLoading) {
+  <div class="flex justify-center items-center h-64">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+  </div>
+  }
+
+  <!-- Stats Cards -->
+  @if (!isLoading) {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Products Card -->
+    <div
+      class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 border-l-4 border-blue-500"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase">Total Products</p>
+          <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalProducts }}</p>
+        </div>
+        <div class="bg-blue-100 p-3 rounded-full">
+          <span class="text-3xl">📦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Suppliers Card -->
+    <div
+      class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 border-l-4 border-green-500"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase">Total Suppliers</p>
+          <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.totalSuppliers }}</p>
+        </div>
+        <div class="bg-green-100 p-3 rounded-full">
+          <span class="text-3xl">🏢</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Low Stock Alert Card -->
+    <div
+      class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 border-l-4 border-red-500"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase">Low Stock Items</p>
+          <p class="text-3xl font-bold text-gray-900 mt-2">{{ stats.lowStock }}</p>
+        </div>
+        <div class="bg-red-100 p-3 rounded-full">
+          <span class="text-3xl">⚠️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Inventory Value Card -->
+    <div
+      class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-200 border-l-4 border-purple-500"
+    >
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase">Total Value</p>
+          <p class="text-3xl font-bold text-gray-900 mt-2">
+            ${{ stats.totalValue | number : '1.2-2' }}
+          </p>
+        </div>
+        <div class="bg-purple-100 p-3 rounded-full">
+          <span class="text-3xl">💰</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      @if (user$ | async; as user) { @if (user.role === 'Admin') {
+      <button
+        (click)="addNewProduct()"
+        class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition duration-200"
+      >
+        <span class="text-2xl">➕</span>
+        <span class="font-semibold text-gray-700">Add New Product</span>
+      </button>
+
+      <button
+        (click)="addNewSupplier()"
+        class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-green-500 hover:bg-green-50 transition duration-200"
+      >
+        <span class="text-2xl">🏭</span>
+        <span class="font-semibold text-gray-700">Add New Supplier</span>
+      </button>
+      } }
+
+      <button
+        (click)="viewProducts()"
+        class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-purple-500 hover:bg-purple-50 transition duration-200"
+      >
+        <span class="text-2xl">📊</span>
+        <span class="font-semibold text-gray-700">View All Products</span>
+      </button>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,117 @@
+<div class="container mx-auto max-w-2xl">
+  <!-- Page Header -->
+  <div class="mb-6">
+    <h2 class="text-3xl font-bold text-gray-900">
+      {{ isEditMode ? 'Edit Supplier' : 'Add New Supplier' }}
+    </h2>
+    <p class="text-gray-600 mt-2">
+      {{ isEditMode ? 'Update supplier information' : 'Enter supplier details below' }}
+    </p>
+  </div>
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+  <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+    {{ errorMessage }}
+  </div>
+  }
+
+  <!-- Supplier Form -->
+  <div class="bg-white rounded-lg shadow-md p-8">
+    <form [formGroup]="supplierForm" (ngSubmit)="onSubmit()">
+      <!-- Name Field -->
+      <div class="mb-6">
+        <label for="name" class="block text-gray-700 font-semibold mb-2">
+          Supplier Name <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          [class.border-red-500]="name?.invalid && name?.touched"
+          placeholder="Enter supplier name"
+        />
+        @if (name?.invalid && name?.touched) {
+        <div class="text-red-500 text-sm mt-1">
+          @if (name?.errors?.['required']) {
+          <span>Supplier name is required</span>
+          } @if (name?.errors?.['minlength']) {
+          <span>Name must be at least 2 characters</span>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Email Field -->
+      <div class="mb-6">
+        <label for="email" class="block text-gray-700 font-semibold mb-2"> Email </label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          [class.border-red-500]="email?.invalid && email?.touched"
+          placeholder="supplier@example.com"
+        />
+        @if (email?.invalid && email?.touched) {
+        <div class="text-red-500 text-sm mt-1">
+          @if (email?.errors?.['email']) {
+          <span>Please enter a valid email</span>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Phone Field -->
+      <div class="mb-6">
+        <label for="phone" class="block text-gray-700 font-semibold mb-2"> Phone </label>
+        <input
+          type="tel"
+          id="phone"
+          formControlName="phone"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="(123) 456-7890"
+        />
+      </div>
+
+      <!-- Address Field -->
+      <div class="mb-6">
+        <label for="address" class="block text-gray-700 font-semibold mb-2"> Address </label>
+        <textarea
+          id="address"
+          formControlName="address"
+          rows="3"
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter supplier address"
+        ></textarea>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex justify-end space-x-4">
+        <button
+          type="button"
+          (click)="cancel()"
+          [disabled]="isLoading"
+          class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 disabled:bg-gray-100 disabled:cursor-not-allowed transition duration-200"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          [disabled]="isLoading || supplierForm.invalid"
+          class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition duration-200"
+        >
+          @if (isLoading) {
+          <span>{{ isEditMode ? 'Updating...' : 'Creating...' }}</span>
+          } @else {
+          <span>{{ isEditMode ? 'Update Supplier' : 'Create Supplier' }}</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Required Fields Note -->
+  <div class="mt-4 text-sm text-gray-600"><span class="text-red-500">*</span> Required fields</div>
+</div>

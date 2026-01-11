@@ -1,0 +1,185 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="mb-6">
+    <button (click)="goBack()" class="text-blue-600 hover:text-blue-800 mb-4 flex items-center">
+      <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back to Dashboard
+    </button>
+    <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
+    <p class="text-gray-600 mt-2">Update your account information and credentials</p>
+  </div>
+
+  <!-- Success Message -->
+  @if (successMessage) {
+  <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
+    {{ successMessage }}
+  </div>
+  }
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+  <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
+    {{ errorMessage }}
+  </div>
+  }
+
+  <!-- Profile Form -->
+  <div class="bg-white shadow-md rounded-lg p-6">
+    <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+      <!-- Account Information Section -->
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Account Information</h2>
+
+        <!-- Username Field -->
+        <div class="mb-4">
+          <label for="username" class="block text-gray-700 font-medium mb-2">Username</label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            [class.border-red-500]="username?.invalid && username?.touched"
+            placeholder="Enter your username"
+          />
+          @if (username?.invalid && username?.touched) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (username?.errors?.['required']) {
+            <p>Username is required</p>
+            } @if (username?.errors?.['minlength']) {
+            <p>Username must be at least 3 characters</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-4">
+          <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            [class.border-red-500]="email?.invalid && email?.touched"
+            placeholder="Enter your email"
+          />
+          @if (email?.invalid && email?.touched) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (email?.errors?.['required']) {
+            <p>Email is required</p>
+            } @if (email?.errors?.['email']) {
+            <p>Please enter a valid email</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Role Display (Read-only) -->
+        @if (currentUser) {
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Role</label>
+          <div class="w-full px-4 py-2 border rounded-lg bg-gray-100 text-gray-600">
+            {{ currentUser.role }}
+          </div>
+          <p class="text-sm text-gray-500 mt-1">Role cannot be changed</p>
+        </div>
+        }
+      </div>
+
+      <!-- Change Password Section -->
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Change Password</h2>
+        <p class="text-sm text-gray-600 mb-4">
+          Leave blank if you don't want to change your password
+        </p>
+
+        <!-- Current Password -->
+        <div class="mb-4">
+          <label for="currentPassword" class="block text-gray-700 font-medium mb-2"
+            >Current Password</label
+          >
+          <input
+            type="password"
+            id="currentPassword"
+            formControlName="currentPassword"
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Enter current password"
+          />
+        </div>
+
+        <!-- New Password -->
+        <div class="mb-4">
+          <label for="newPassword" class="block text-gray-700 font-medium mb-2">New Password</label>
+          <input
+            type="password"
+            id="newPassword"
+            formControlName="newPassword"
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            [class.border-red-500]="newPassword?.invalid && newPassword?.touched"
+            placeholder="Enter new password"
+          />
+          @if (newPassword?.invalid && newPassword?.touched) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (newPassword?.errors?.['minlength']) {
+            <p>Password must be at least 6 characters</p>
+            }
+          </div>
+          }
+        </div>
+
+        <!-- Confirm New Password -->
+        <div class="mb-4">
+          <label for="confirmPassword" class="block text-gray-700 font-medium mb-2"
+            >Confirm New Password</label
+          >
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Confirm new password"
+          />
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-end space-x-4">
+        <button
+          type="button"
+          (click)="goBack()"
+          class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition"
+          [disabled]="isLoading"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center"
+          [disabled]="isLoading || profileForm.invalid"
+          [class.opacity-50]="isLoading || profileForm.invalid"
+        >
+          @if (isLoading) {
+          <svg class="animate-spin h-5 w-5 mr-2" viewBox="0 0 24 24">
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+              fill="none"
+            ></circle>
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+            ></path>
+          </svg>
+          Updating... } @else { Update Profile }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

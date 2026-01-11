@@ -1,0 +1,129 @@
+<div class="min-h-screen bg-gray-100 flex">
+  <!-- Sidebar -->
+  <aside
+    [class.w-64]="isSidebarOpen"
+    [class.w-0]="!isSidebarOpen"
+    class="bg-gray-900 text-white transition-all duration-300 ease-in-out overflow-hidden"
+  >
+    <div class="h-full flex flex-col">
+      <!-- Logo/Brand -->
+      <div class="p-4 border-b border-gray-700">
+        <h1 class="text-xl font-bold whitespace-nowrap">Inventory System</h1>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex-1 p-4 space-y-2">
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="bg-blue-600"
+          class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition duration-200 whitespace-nowrap"
+        >
+          <span class="text-xl">📊</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          routerLink="/products"
+          routerLinkActive="bg-blue-600"
+          class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition duration-200 whitespace-nowrap"
+        >
+          <span class="text-xl">📦</span>
+          <span>Products</span>
+        </a>
+
+        @if (isAdmin()) {
+        <a
+          routerLink="/suppliers"
+          routerLinkActive="bg-blue-600"
+          class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition duration-200 whitespace-nowrap"
+        >
+          <span class="text-xl">🏢</span>
+          <span>Suppliers</span>
+        </a>
+        }
+
+        <a
+          routerLink="/profile"
+          routerLinkActive="bg-blue-600"
+          class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition duration-200 whitespace-nowrap"
+        >
+          <span class="text-xl">👤</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <!-- User Info & Logout -->
+      <div class="p-4 border-t border-gray-700">
+        @if (user$ | async; as user) {
+        <div class="mb-3 whitespace-nowrap">
+          <p class="text-sm text-gray-400">Logged in as</p>
+          <p class="font-semibold">{{ user.username }}</p>
+          <span
+            class="inline-block mt-1 px-2 py-1 text-xs rounded-full"
+            [class.bg-purple-500]="user.role === 'Admin'"
+            [class.bg-blue-500]="user.role === 'User'"
+          >
+            {{ user.role }}
+          </span>
+        </div>
+        }
+        <button
+          (click)="logout()"
+          class="w-full px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200 whitespace-nowrap"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+      <div class="flex items-center justify-between px-6 py-4">
+        <!-- Toggle Sidebar Button -->
+        <button
+          (click)="toggleSidebar()"
+          class="p-2 rounded-lg hover:bg-gray-100 transition duration-200"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+        <!-- Header Title -->
+        <h2 class="text-xl font-semibold text-gray-800">Inventory Management</h2>
+
+        <!-- User Info (Desktop) -->
+        <div class="hidden md:flex items-center space-x-4">
+          @if (user$ | async; as user) {
+          <a
+            routerLink="/profile"
+            class="text-right hover:bg-gray-100 px-3 py-2 rounded-lg transition duration-200"
+          >
+            <p class="text-sm font-semibold text-gray-700">{{ user.username }}</p>
+            <p class="text-xs text-gray-500">{{ user.role }}</p>
+          </a>
+          <a
+            routerLink="/profile"
+            class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold hover:bg-blue-600 transition duration-200"
+          >
+            {{ user.username.charAt(0).toUpperCase() }}
+          </a>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main class="flex-1 p-6 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
