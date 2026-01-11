@@ -116,8 +116,11 @@ export class ProductFormComponent implements OnInit {
             price: product.price,
             stockQuantity: product.stockQuantity,
             category: product.category,
-            supplier:
-              typeof product.supplier === 'string' ? product.supplier : product.supplier._id,
+            supplier: product.supplier
+              ? typeof product.supplier === 'string'
+                ? product.supplier
+                : product.supplier._id
+              : '',
           });
         }
       },
